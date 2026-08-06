@@ -1,122 +1,466 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Segurança Digital para Idosos</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital para Terceira Idade</title>
+  <style>
+    /* Variáveis Globais de Cores e Acessibilidade */
+    :root {
+      --bg-color: #f4f7fa;
+      --card-bg: #ffffff;
+      --text-color: #1a1a1a;
+      --primary-color: #0056b3;
+      --primary-hover: #003e82;
+      --accent-color: #d9381e;
+      --accent-hover: #b0230c;
+      --border-color: #cccccc;
+      --highlight-bg: #eef5ff;
+      --warning-bg: #fff3cd;
+      --warning-border: #ffeeba;
+      --warning-text: #856404;
+      --font-scale: 1;
+    }
 
+    /* Modo de Alto Contraste (Tema Escuro) */
+    body.modo-escuro {
+      --bg-color: #121212;
+      --card-bg: #1e1e1e;
+      --text-color: #ffffff;
+      --primary-color: #4da6ff;
+      --primary-hover: #80bf00;
+      --accent-color: #ff5555;
+      --accent-hover: #ff2222;
+      --border-color: #444444;
+      --highlight-bg: #2a2a2a;
+      --warning-bg: #332b00;
+      --warning-border: #665500;
+      --warning-text: #ffeb99;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: calc(18px * var(--font-scale));
+      line-height: 1.6;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding: 20px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Barra Superior de Acessibilidade */
+    .barra-acessibilidade {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-color);
+      padding: 12px 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+    }
+
+    .barra-acessibilidade span {
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+
+    .botoes-controle {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .botao {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: 2px solid transparent;
+      padding: 12px 20px;
+      font-size: 1em;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s ease-in-out;
+    }
+
+    body.modo-escuro .botao {
+      color: #000000;
+    }
+
+    .botao:hover, .botao:focus {
+      background-color: var(--primary-hover);
+      outline: 4px solid #ffbf00;
+    }
+
+    .botao-alternar-tema {
+      background-color: #333333;
+      color: #ffffff;
+    }
+
+    body.modo-escuro .botao-alternar-tema {
+      background-color: #ffff00;
+      color: #000000;
+    }
+
+    .banner-principal {
+      background-color: var(--card-bg);
+      border: 3px solid var(--primary-color);
+      border-radius: 16px;
+      padding: 35px 25px;
+      text-align: center;
+      margin-bottom: 30px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .banner-principal h1 {
+      font-size: 2.2em;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+    }
+
+    .banner-principal p {
+      font-size: 1.25em;
+      max-width: 750px;
+      margin: 0 auto 25px auto;
+    }
+
+    .botao-ajuda {
+      background-color: var(--accent-color);
+      color: #ffffff !important;
+      font-size: 1.3em;
+      padding: 16px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(217, 56, 30, 0.4);
+    }
+
+    .botao-ajuda:hover, .botao-ajuda:focus {
+      background-color: var(--accent-hover);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .cartao {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .cartao h2 {
+      font-size: 1.6em;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      border-bottom: 3px solid var(--border-color);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .grade-dicas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .cartao-dica {
+      background-color: var(--highlight-bg);
+      border: 2px solid var(--primary-color);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .cartao-dica .numero-dica {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-bottom: 12px;
+    }
+
+    body.modo-escuro .cartao-dica .numero-dica {
+      color: #000000;
+    }
+
+    .cartao-dica h3 {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    .lista-direitos, .lista-golpes {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .lista-direitos li, .lista-golpes li {
+      position: relative;
+      padding-left: 40px;
+      margin-bottom: 18px;
+      font-size: 1.05em;
+    }
+
+    .lista-direitos li::before {
+      content: "⚖️";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1.3em;
+    }
+
+    .lista-golpes li::before {
+      content: "⚠️";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1.3em;
+    }
+
+    .superposicao-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.75);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .superposicao-modal.ativo {
+      display: flex;
+    }
+
+    .conteudo-modal {
+      background-color: var(--card-bg);
+      border: 3px solid var(--accent-color);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .conteudo-modal h2 {
+      color: var(--accent-color);
+      margin-bottom: 15px;
+      font-size: 1.8em;
+    }
+
+    .acoes-modal {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      border-top: 2px solid var(--border-color);
+      font-size: 0.95em;
+    }
+
+    /* Responsividade */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      .barra-acessibilidade {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .botoes-controle {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
 <body>
 
-    <!-- MENU DE ACESSIBILIDADE -->
-    <nav class="barra-acessibilidade" aria-label="Controles de Acessibilidade">
-        <button id="btnAumentaTexto" class="botao-controle" title="Aumentar texto">A+</button>
-        <button id="btnDiminuiTexto" class="botao-controle" title="Diminuir texto">A-</button>
-        <button id="btnVoz" class="botao-controle botao-leitura" >🔊</button>
-    </nav>
+  <aside class="barra-acessibilidade" aria-label="Controles de Acessibilidade">
+    <span>Controles de Leitura:</span>
+    <div class="botoes-controle">
+      <button class="botao" onclick="changeFontSize(1)" aria-label="Aumentar tamanho das letras">A+ Aumentar Letra</button>
+      <button class="botao" onclick="changeFontSize(-1)" aria-label="Diminuir tamanho das letras">A- Diminuir Letra</button>
+      <button class="botao botao-alternar-tema" onclick="toggleContrast()" aria-label="Alternar modo de alto contraste">🌓 Alto Contraste</button>
+    </div>
+  </aside>
 
-    <main>
+  <header class="banner-principal">
+    <h1>🛡️ Guia de Segurança Digital</h1>
+    <p>Aprenda a usar a internet e o celular de forma simples, calma e protegida contra golpes.</p>
+    <button class="botao botao-ajuda" onclick="openHelpModal()" aria-label="Abrir opções de ajuda urgente">
+      🆘 Preciso de Ajuda Agora!
+    </button>
+  </header>
 
-        <!-- 1. INÍCIO -->
-        <section class="banner">
-            <h1>Guia de Segurança Digital</h1>
-            <p style="margin-bottom: 30px;">Proteja-se e navegue com tranquilidade.</p>
-            <a href="#contato-ajuda" class="botao-ajuda">PRECISO DE AJUDA AGORA</a>
-        </section>
+  <main>
+    <section class="cartao" tabindex="0">
+      <h2>💡 3 Dicas Importantes e Simples</h2>
+      <div class="grade-dicas">
+        
+        <article class="cartao-dica">
+          <div class="numero-dica">1</div>
+          <h3>Não Envie Senhas nem Códigos</h3>
+          <p>Sua senha e os códigos que chegam por mensagem (SMS) são secretos. Nunca passe para ninguém, nem para quem diz ser do banco.</p>
+        </article>
 
-        <div class="conteudo">
+        <article class="cartao-dica">
+          <div class="numero-dica">2</div>
+          <h3>Desconfie de Urgência</h3>
+          <p>Golpistas tentam fazer você agir sem pensar. Se disserem que sua conta será bloqueada ou pedir Pix rápido, pare e respire.</p>
+        </article>
 
-            <div class="modal-fundo">
+        <article class="cartao-dica">
+          <div class="numero-dica">3</div>
+          <h3>Confirme LIGANDO</h3>
+          <p>Se um parente ou amigo pedir dinheiro pelo WhatsApp com número novo, ligue para o número antigo dele antes de transferir qualquer valor.</p>
+        </article>
 
-                <!-- SEÇÃO DE DESTINO DO BOTÃO DE AJUDA -->
-                <section id="contato-ajuda" style="margin-top: 60px; background: #eef;" class="modal-conteudo">
-                    <h2 style="margin-top: 0;">O que fazer agora?</h2>
-                    <p>Se você acha que caiu em um golpe ou está com medo de uma mensagem:</p>
-                    <ol>
-                        <li><strong>Pare tudo o que está fazendo.</strong></li>
-                        <li><strong>Ligue para um filho, neto ou amigo próximo.</strong></li>
-                        <li><strong>Ligue para o seu banco</strong> usando o número que está atrás do seu cartão.</li>
-                        <li><strong>Registre um Boletim de Ocorrência</strong> na delegacia mais próxima ou pela
-                            internet.
-                        </li>
-                    </ol>
-                    <button class="botao-ajuda botao-fechar">Fechar</button>
-                </section>
-            </div>
+      </div>
+    </section>
 
+    <section class="cartao" tabindex="0">
+      <h2>📜 Seus Direitos na Internet</h2>
+      <p style="margin-bottom: 20px;">Assim como na vida fora da internet, você tem direitos garantidos por lei ao usar celulares e computadores:</p>
+      
+      <ul class="lista-direitos">
+        <li>
+          <strong>Direito à Privacidade e Proteção de Dados (LGPD):</strong>
+          Nenhuma empresa pode vender ou espalhar seus dados pessoais (como CPF, telefone e endereço) sem a sua autorização.
+        </li>
+        <li>
+          <strong>Direito à Informação Clara:</strong>
+          Qualquer serviço, banco ou loja na internet é obrigado a explicar preços, taxas e condições com letras grandes e linguagem simples.
+        </li>
+        <li>
+          <strong>Direito ao Atendimento Humano:</strong>
+          Você tem o direito de conversar com uma pessoa de verdade e não ser atendido apenas por robôs no seu banco ou operadora de celular.
+        </li>
+        <li>
+          <strong>Proteção contra Fraudes:</strong>
+          Se o seu banco falhar na segurança e permitir movimentações suspeitas na sua conta, ele tem obrigação legal de ressarcir o seu prejuízo.
+        </li>
+      </ul>
+    </section>
 
-            <!-- 2. DICAS IMPORTANTES -->
-            <section id="dicas">
-                <h2>Dicas Importantes</h2>
-                <div class="grade-dicas">
-                    <div class="cartao-dica">
-                        <strong>1. Use senhas longas</strong>
-                        Prefira frases que você gosta em vez de apenas números. Exemplo: "EuAmoMinhaFamilia2024!".
-                    </div>
-                    <div class="cartao-dica">
-                        <strong>2. Desconfie de urgência</strong>
-                        Se alguém pedir dinheiro rápido dizendo que é emergência, pare e ligue para a pessoa antes.
-                    </div>
-                    <div class="cartao-dica">
-                        <strong>3. Não clique em tudo</strong>
-                        Links que prometem prêmios ou dinheiro fácil geralmente são armadilhas.
-                    </div>
-                </div>
-            </section>
+    <section class="cartao" tabindex="0">
+      <h2>🔍 Como Saber se Estou Caindo em Golpe?</h2>
+      <p style="margin-bottom: 20px;">Fique atento a estas <strong>atitudes suspeitas</strong> que costumam dar início aos golpes digitais:</p>
 
-            <!-- 3. DIREITOS NA INTERNET -->
-            <section id="direitos">
-                <h2>Direitos na Internet</h2>
-                <div class="caixa-direitos">
-                    <p>Você sabia que no Brasil existe o <strong>Marco Civil da Internet</strong> e a
-                        <strong>LGPD</strong>?
-                        Essas leis garantem que você tenha direitos básicos no mundo digital:</p>
-                    <ul>
-                        <li><strong>Privacidade:</strong> Suas conversas e dados pessoais não podem ser expostos sem sua
-                            permissão.</li>
-                        <li><strong>Liberdade de Expressão:</strong> Você tem o direito de se manifestar, desde que não
-                            ofenda ninguém.</li>
-                        <li><strong>Proteção de Dados:</strong> Empresas devem cuidar bem das suas informações (nome,
-                            CPF,
-                            endereço).</li>
-                        <li><strong>Direito ao Esquecimento:</strong> Em alguns casos, você pode pedir que informações
-                            antigas sobre você sejam removidas.</li>
-                    </ul>
-                </div>
-            </section>
+      <ul class="lista-golpes">
+        <li>
+          <strong>Mensagens com Links Desconhecidos:</strong>
+          Receber mensagens dizendo "Seu nome está no Serasa", "Sua encomenda está presa" ou "Você ganhou um prêmio", acompanhadas de um link para clicar.
+        </li>
+        <li>
+          <strong>Pedido de Pix para Conta de Estranhos:</strong>
+          Alguém pedir para você fazer um Pix ou transferência para o nome de uma pessoa que você não conhece.
+        </li>
+        <li>
+          <strong>Ligação Falsa do Banco:</strong>
+          Alguém ligar dizendo ser do seu banco, pedir para você instalar um aplicativo no celular ou enviar um motoboy buscar seu cartão de crédito.
+        </li>
+        <li>
+          <strong>Ofertas Muito Baratas:</strong>
+          Produtos famosos vendidos por valores incrivelmente baixos na internet geralmente são anúncios de lojas falsas.
+        </li>
+      </ul>
+    </section>
+  </main>
 
-            <!-- 4. COMO SABER SE ESTOU CAINDO EM UM GOLPE? -->
-            <section id="golpes">
-                <h2>Sinais de um Golpe</h2>
-                <p style="margin-bottom: 20px;">Fique atento a estas atitudes suspeitas:</p>
-                <ul class="alerta-golpe">
-                    <li><strong>Pedido de segredo:</strong> O golpista pede para você não contar para ninguém sobre a
-                        conversa ou a transação.</li>
-                    <li><strong>Erros de português:</strong> Mensagens de bancos ou empresas famosas com muitos erros de
-                        escrita são sinais claros de fraude.</li>
-                    <li><strong>Falso funcionário:</strong> Pessoas que ligam dizendo ser do banco e pedem para você
-                        confirmar sua senha ou entregar o cartão.</li>
-                    <li><strong>Número desconhecido com foto de conhecido:</strong> Alguém usa a foto de um parente seu
-                        e
-                        diz: "Mudei meu número, me faz um PIX?".</li>
-                </ul>
-            </section>
+  <div id="helpModal" class="superposicao-modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="conteudo-modal">
+      <h2 id="modalTitle">🚨 Central de Ajuda Rápida</h2>
+      <p>Se você acha que caiu em um golpe ou está com medo de alguma mensagem, siga estes passos:</p>
 
+      <div class="acoes-modal">
+        <a href="tel:190" class="botao" style="background-color: #d9381e;">📞 Ligar para a Polícia (190)</a>
+        <button class="botao" onclick="showInstruction('banco')">🏦 O que fazer se enviou dinheiro por engano?</button>
+        <button class="botao" onclick="showInstruction('familiar')">👨‍👩‍👧 O que fazer se pedir ajuda a um familiar?</button>
+      </div>
 
+      <div id="instructionArea" class="cartao-dica" style="margin-top: 15px; display: none;"></div>
 
-        </div>
+      <button class="botao botao-alternar-tema" onclick="closeHelpModal()" style="margin-top: 20px; width: 100%;">Fechar Janela</button>
+    </div>
+  </div>
 
-        <footer>
-            <p><strong>Segurança Digital para a Melhor Idade</strong></p>
-            <p>Este guia é informativo. Nunca compartilhe sua senha com estranhos.</p>
-        </footer>
-    </main>
+  <footer>
+    <p>Guia de Segurança Digital e Acessibilidade para Idosos &copy; 2026</p>
+  </footer>
 
+  <script>
+    let currentScale = 1;
 
-    <script src="script.js"></script>
+    // Aumentar e Diminuir tamanho do texto
+    function changeFontSize(direction) {
+      currentScale += direction * 0.15;
+      if (currentScale < 0.85) currentScale = 0.85;
+      if (currentScale > 1.6) currentScale = 1.6;
+      document.documentElement.style.setProperty('--font-scale', currentScale);
+    }
 
+    // Alternar Alto Contraste (Modo Escuro)
+    function toggleContrast() {
+      document.body.classList.toggle('modo-escuro');
+    }
+
+    // Modal de Ajuda
+    function openHelpModal() {
+      const modal = document.getElementById('helpModal');
+      modal.classList.add('ativo');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeHelpModal() {
+      const modal = document.getElementById('helpModal');
+      modal.classList.remove('ativo');
+      modal.setAttribute('aria-hidden', 'true');
+      document.getElementById('instructionArea').style.display = 'none';
+    }
+
+    // Instruções dentro da Modal
+    function showInstruction(type) {
+      const area = document.getElementById('instructionArea');
+      area.style.display = 'block';
+
+      if (type === 'banco') {
+        area.innerHTML = '<strong>Ação Rápida no Banco:</strong><br>Ligue imediatamente para o número impresso no VERSO do seu cartão de banco. Peça para falar com o setor de fraudes e solicite o bloqueio do Pix ou do cartão.';
+      } else if (type === 'familiar') {
+        area.innerHTML = '<strong>Aviso de Familiar:</strong><br>Ligue ou vá presencialmente até a casa de um filho, neto ou vizinho de confiança. Mostre a tela do seu celular antes de fazer qualquer pagamento.';
+      }
+    }
+  </script>
 </body>
-
 </html>
